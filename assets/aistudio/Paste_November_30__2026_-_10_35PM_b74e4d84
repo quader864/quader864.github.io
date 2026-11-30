@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18251f">
+  <meta name="description" content="برنامه‌ای مرحله‌به‌مرحله برای دیجیتالی کردن فرایندهای شرکت، اتصال واحدها، رهگیری قطعات و استفاده هدفمند از هوش مصنوعی.">
+  <title>طرح پیشنهادی برای هوشمندسازی و دیجیتالی کردن شرکت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202821;
+      --ink-soft: #536057;
+      --muted: #748078;
+      --paper: #f5f4ee;
+      --surface: #fffefa;
+      --surface-soft: #eeefe7;
+      --line: #dfe2d7;
+      --green: #243a30;
+      --green-2: #385548;
+      --gold: #b58a43;
+      --gold-soft: #eadfc8;
+      --rust: #98664b;
+      --shadow: 0 18px 52px rgba(31, 45, 36, .08);
+      --radius: 18px;
+      --content: 780px;
+      --font: "Vazirmatn", "IRANSansX", "IRANSans", Tahoma, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    :target { scroll-margin-top: 24px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 2.05;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      overflow-wrap: anywhere;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    ::selection { background: #d8c39b; color: #17231d; }
+
+    .site-header {
+      position: relative;
+      overflow: hidden;
+      background: var(--green);
+      color: #f7f5ed;
+      padding: 66px 24px 58px;
+      isolation: isolate;
+    }
+    .site-header::before,
+    .site-header::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border: 1px solid rgba(226, 205, 161, .18);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .site-header::before {
+      width: 460px; height: 460px;
+      top: -290px; right: -80px;
+      box-shadow: 0 0 0 32px rgba(226,205,161,.025), 0 0 0 72px rgba(226,205,161,.02);
+    }
+    .site-header::after {
+      width: 340px; height: 340px;
+      bottom: -260px; left: 4%;
+      box-shadow: 0 0 0 36px rgba(226,205,161,.025);
+    }
+    .header-inner, .page-shell, .footer-inner { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #e1c58f;
+      font-size: .83rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+      margin-bottom: 18px;
+    }
+    .eyebrow::before { content: ""; width: 27px; height: 1px; background: currentColor; }
+    h1 {
+      max-width: 820px;
+      margin: 0;
+      font-size: clamp(2rem, 4.5vw, 3.55rem);
+      line-height: 1.55;
+      letter-spacing: -.045em;
+      font-weight: 800;
+    }
+    .header-lead {
+      max-width: 740px;
+      margin: 20px 0 0;
+      color: rgba(247,245,237,.78);
+      font-size: clamp(1rem, 1.7vw, 1.15rem);
+      line-height: 2.1;
+    }
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin-top: 29px;
+      color: rgba(247,245,237,.66);
+      font-size: .85rem;
+    }
+    .header-meta span { display: inline-flex; align-items: center; gap: 8px; }
+    .meta-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+
+    .page-shell {
+      display: block;
+      padding-block: 42px 86px;
+    }
+    .article {
+      width: min(900px, 100%);
+      min-width: 0;
+      margin-inline: auto;
+    }
+
+    /* A visual roadmap, not navigation: these phase labels are intentionally not links. */
+    .roadmap-overview {
+      margin: 0 0 28px;
+      padding: 23px 24px 25px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .roadmap-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+    .roadmap-heading h2 {
+      margin: 0;
+      color: var(--green);
+      font-size: 1.12rem;
+    }
+    .roadmap-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+    .roadmap-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .roadmap-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 78px;
+      padding: 12px 11px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fbfbf7;
+    }
+    .roadmap-item-number {
+      flex: 0 0 29px;
+      width: 29px;
+      height: 29px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--green);
+      color: #f8f4e9;
+      font-size: .8rem;
+      line-height: 1;
+      font-weight: 800;
+    }
+    .roadmap-item-title {
+      display: block;
+      padding-top: 1px;
+      color: var(--ink-soft);
+      font-size: .8rem;
+      line-height: 1.75;
+      font-weight: 700;
+    }
+
+    .intro-card {
+      padding: 27px 29px;
+      margin-bottom: 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .intro-card h2 { margin: 0 0 9px; font-size: 1.22rem; color: var(--green); }
+    .intro-card p { margin: 0; color: var(--ink-soft); }
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .principle {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      color: var(--green);
+      font-size: .84rem;
+      font-weight: 700;
+      line-height: 1.8;
+    }
+    .principle b { display: block; color: var(--gold); font-size: .72rem; margin-bottom: 3px; }
+
+    .phase {
+      position: relative;
+      margin-top: 27px;
+      padding: 29px 30px 27px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 28px rgba(31,45,36,.035);
+      scroll-margin-top: 84px;
+    }
+    .phase::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 30px;
+      width: 56px; height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--gold);
+    }
+    .phase-head { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 16px; }
+    .phase-number {
+      flex: 0 0 46px;
+      width: 46px; height: 46px;
+      display: grid; place-items: center;
+      border-radius: 13px;
+      background: var(--green);
+      color: #f8f4e9;
+      font-size: 1.05rem;
+      font-weight: 800;
+      direction: ltr;
+      box-shadow: 0 5px 13px rgba(36,58,48,.15);
+    }
+    .phase-title-wrap { min-width: 0; }
+    .phase-kicker { display: block; color: var(--gold); font-size: .74rem; font-weight: 800; margin-bottom: 2px; }
+    h2.phase-title { margin: 0; color: var(--green); font-size: clamp(1.2rem, 2.1vw, 1.52rem); line-height: 1.7; }
+    .phase-intro { color: var(--ink-soft); margin: 0 0 19px; }
+    h3 {
+      margin: 22px 0 8px;
+      color: var(--green-2);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+    .phase h3:first-of-type { margin-top: 15px; }
+    p { margin: 0 0 12px; }
+    ul {
+      margin: 7px 0 16px;
+      padding: 0 1.15rem 0 0;
+      color: var(--ink-soft);
+    }
+    li { padding-right: 2px; margin: 3px 0; }
+    li::marker { color: var(--gold); }
+    .simple-list { columns: 2; column-gap: 28px; }
+    .simple-list li { break-inside: avoid; }
+    .checkpoint {
+      margin-top: 22px;
+      padding: 16px 18px;
+      border-right: 3px solid var(--gold);
+      border-radius: 10px 0 0 10px;
+      background: #f4f1e8;
+    }
+    .checkpoint strong { display: block; color: var(--green); margin-bottom: 3px; font-size: .91rem; }
+    .checkpoint p { margin: 0; color: var(--ink-soft); font-size: .91rem; }
+    .checkpoint .success { color: var(--green-2); font-weight: 700; }
+
+    .boundary {
+      margin-top: 28px;
+      padding: 24px 27px;
+      border: 1px solid #e4cda6;
+      border-radius: var(--radius);
+      background: #fbf6eb;
+    }
+    .boundary h2 { margin: 0 0 8px; color: #75542e; font-size: 1.15rem; }
+    .boundary p { margin-bottom: 10px; color: #695b48; }
+    .boundary ul { color: #695b48; margin-bottom: 0; }
+    .closing {
+      margin-top: 28px;
+      padding: 29px 30px;
+      border-radius: var(--radius);
+      background: var(--green);
+      color: #f6f4ed;
+      box-shadow: var(--shadow);
+    }
+    .closing h2 { margin: 0 0 12px; color: #e2c58d; font-size: 1.35rem; }
+    .closing ul { color: rgba(246,244,237,.82); }
+    .closing li::marker { color: #d9b875; }
+    .closing .final-line {
+      margin: 20px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.17);
+      color: #f2dfb7;
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+    .start-note {
+      margin-top: 18px;
+      padding: 20px 23px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+    }
+    .start-note h2 { margin: 0 0 7px; color: var(--green); font-size: 1.05rem; }
+    .start-note p { margin: 0; color: var(--ink-soft); }
+
+    .site-footer {
+      padding: 24px 20px 36px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .78rem;
+      text-align: center;
+    }
+    .footer-inner { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .footer-mark { color: var(--gold); }
+    .site-header .header-inner { animation: header-in .75s ease both; }
+    @keyframes header-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 940px) {
+      .article { width: min(100%, 820px); }
+      .roadmap-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      body { font-size: 15px; line-height: 2; }
+      .site-header { padding: 46px 0 40px; }
+      .header-inner, .page-shell, .footer-inner { width: min(100% - 28px, 760px); }
+      h1 { font-size: 1.95rem; line-height: 1.62; }
+      .header-lead { font-size: .96rem; }
+      .page-shell { padding-block: 20px 58px; }
+      .intro-card, .phase { padding: 22px 19px; border-radius: 15px; }
+      .phase::before { right: 19px; }
+      .phase-head { gap: 11px; }
+      .phase-number { flex-basis: 40px; width: 40px; height: 40px; border-radius: 11px; }
+      .principles { grid-template-columns: 1fr; gap: 7px; }
+      .simple-list { columns: 1; }
+      .roadmap-overview { padding: 19px 16px; }
+      .roadmap-heading { display: block; }
+      .roadmap-heading p { margin-top: 4px; }
+      .roadmap-list { gap: 8px; }
+      .roadmap-item { min-height: 74px; padding: 10px 9px; gap: 8px; }
+      .roadmap-item-title { font-size: .76rem; }
+      .boundary, .closing { padding: 22px 19px; }
+    }
+    @media (max-width: 380px) {
+      body { font-size: 14px; }
+      .header-inner, .page-shell, .footer-inner { width: calc(100% - 22px); }
+      .site-header { padding-block: 38px 32px; }
+      h1 { font-size: 1.7rem; }
+      .header-meta { gap: 8px 14px; font-size: .78rem; }
+      .intro-card, .phase { padding: 19px 15px; }
+      .phase-head { gap: 9px; }
+      .phase-number { flex-basis: 36px; width: 36px; height: 36px; }
+      .roadmap-list { grid-template-columns: 1fr; }
+      .roadmap-item { min-height: 0; }
+      .boundary, .closing { padding: 19px 15px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+    @media print {
+      :root { --paper: #fff; --surface: #fff; }
+      body { background: #fff; font-size: 11pt; }
+      .site-header { padding: 28px 0; background: #fff; color: #17231d; border-bottom: 2px solid #243a30; }
+      .site-header::before, .site-header::after { display: none; }
+      .eyebrow, .header-lead, .header-meta { color: #536057; }
+      h1 { font-size: 25pt; }
+      .page-shell { display: block; width: 100%; padding: 20px 0; }
+      .intro-card, .phase, .boundary, .closing, .start-note { box-shadow: none; break-inside: avoid; }
+      .phase { margin-top: 14px; }
+      .closing { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="eyebrow">پیشنهاد توسعه و بهبود فرایندهای شرکت</div>
+      <h1>طرح پیشنهادی برای هوشمندسازی و دیجیتالی کردن شرکت</h1>
+      <p class="header-lead">یک برنامه مرحله‌به‌مرحله برای وصل کردن واحدهای شرکت به یک سیستم مشترک، منظم کردن اطلاعات، ساده‌تر کردن کارهای روزمره و استفاده درست از هوش مصنوعی.</p>
+      <div class="header-meta">
+        <span><i class="meta-dot"></i> نقشه راه اجرایی</span>
+        <span><i class="meta-dot"></i> ۸ مرحله از بررسی تا توسعه دائمی</span>
+        <span><i class="meta-dot"></i> اجرای مرحله‌ای و قابل ارزیابی</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <article class="article">
+      <section class="intro-card" id="goal">
+        <h2>هدف کلی ما چیه؟</h2>
+        <p>ایده اصلی اینه که تمام بخش‌های شرکت به‌جای اینکه جدا از هم و با نرم‌افزارها، فایل‌های اکسل، کاغذ و پیام‌رسان‌های مختلف کار کنن، به یک سیستم مشترک وصل بشن. می‌خوایم اطلاعات شرکت منظم و قابل دسترس باشه، کارهای تکراری تا جای ممکن خودکار انجام بشن و از هوش مصنوعی برای سریع‌تر و بهتر انجام دادن کارها استفاده کنیم.</p>
+        <p>قرار نیست همه‌چیز رو یک‌دفعه تغییر بدیم. بهتره مرحله‌به‌مرحله جلو بریم؛ هر مرحله رو اجرا کنیم، نتیجه‌اش رو ببینیم و اگه واقعاً به شرکت کمک کرد، بریم سراغ مرحله بعد.</p>
+        <div class="principles">
+          <div class="principle"><b>اصل اول</b>اطلاعات شرکت در یک سیستم مشترک و قابل اعتماد</div>
+          <div class="principle"><b>اصل دوم</b>خودکار کردن کارهای تکراری و زمان‌بر</div>
+          <div class="principle"><b>اصل سوم</b>استفاده از AI برای کمک، نه جایگزینی تصمیم انسان</div>
+        </div>
+        <p style="margin-top:18px"><strong>نکته مهم:</strong> نرم‌افزار حسابداری فعلی شرکت کاملاً خارج از این پروژه است. قرار نیست به دیتابیس، تنظیمات، API یا اطلاعات داخلی اون دسترسی داشته باشیم یا چیزی رو در اون تغییر بدیم.</p>
+      </section>
+
+      <section class="roadmap-overview" aria-labelledby="roadmap-title">
+        <div class="roadmap-heading">
+          <h2 id="roadmap-title">مراحل پیشنهادی اجرای پروژه</h2>
+          <p>نمای کلی مسیر؛ توضیحات هر مرحله در ادامه آمده است.</p>
+        </div>
+        <ol class="roadmap-list">
+          <li class="roadmap-item"><span class="roadmap-item-number">۰</span><span class="roadmap-item-title">بررسی وضعیت شرکت و آماده‌سازی</span></li>
+          <li class="roadmap-item"><span class="roadmap-item-number">۱</span><span class="roadmap-item-title">ساخت اپلیکیشن یکپارچه شرکت</span></li>
+          <li class="roadmap-item"><span class="roadmap-item-number">۲</span><span class="roadmap-item-title">دیجیتالی کردن کارهای روزمره</span></li>
+          <li class="roadmap-item"><span class="roadmap-item-number">۳</span><span class="roadmap-item-title">هوشمندسازی بخش‌های فنی و تعمیرات</span></li>
+          <li class="roadmap-item"><span class="roadmap-item-number">۴</span><span class="roadmap-item-title">هوشمندسازی فروش و ارتباط با مشتری</span></li>
+          <li class="roadmap-item"><span class="roadmap-item-number">۵</span><span class="roadmap-item-title">اتوماسیون و هوش مصنوعی در شرکت</span></li>
+          <li class="roadmap-item"><span class="roadmap-item-number">۶</span><span class="roadmap-item-title">امکانات پیشرفته و بهینه‌سازی</span></li>
+          <li class="roadmap-item"><span class="roadmap-item-number">۷</span><span class="roadmap-item-title">توسعه و بهبود دائمی</span></li>
+        </ol>
+      </section>
+
+      <section class="phase" id="phase-0">
+        <div class="phase-head">
+          <div class="phase-number">۰</div>
+          <div class="phase-title-wrap"><span class="phase-kicker">اول کار</span><h2 class="phase-title">بررسی وضعیت شرکت و آماده‌سازی</h2></div>
+        </div>
+        <p class="phase-intro">قبل از اینکه چیزی بسازیم، باید بدونیم الان هر بخش شرکت چطور کار می‌کنه و مشکل اصلی کجاست.</p>
+        <h3>کارهایی که باید انجام بدیم</h3>
+        <ul class="simple-list">
+          <li>بررسی روش کار تمام بخش‌های شرکت</li>
+          <li>مشخص کردن کارهایی که هر روز به‌صورت دستی انجام می‌شن</li>
+          <li>پیدا کردن مشکلات ارتباط بین بخش‌ها</li>
+          <li>بررسی نرم‌افزارها، فایل‌های اکسل، اسناد و اطلاعات موجود</li>
+          <li>بررسی نحوه ورود، جابه‌جایی، تعمیر و تحویل ECUها و قطعات</li>
+          <li>صحبت با چند نفر از کارکنان هر بخش و فهمیدن نیازهاشون</li>
+          <li>مشخص کردن سطح دسترسی هر کارمند</li>
+          <li>بررسی امکانات سرور و تجهیزات موردنیاز</li>
+          <li>مشخص کردن هزینه اولیه و هزینه نگهداری سیستم</li>
+        </ul>
+        <p>در همین مرحله باید زیرساخت اصلی رو هم آماده کنیم؛ مثل سرور، دیتابیس، بکاپ خودکار، امنیت، سیستم ورود کاربران و محیط آزمایشی.</p>
+        <div class="checkpoint"><strong>نتیجه‌ای که باید بگیریم</strong><p>دقیقاً بدونیم چه چیزی قراره بسازیم، چرا بهش نیاز داریم و چطور قراره اجراش کنیم. بعد از تأیید این برنامه توسط مدیریت، وارد مرحله بعد می‌شیم.</p></div>
+      </section>
+
+      <section class="phase" id="phase-1">
+        <div class="phase-head">
+          <div class="phase-number">۱</div>
+          <div class="phase-title-wrap"><span class="phase-kicker">پایه اصلی سیستم</span><h2 class="phase-title">ساخت اپلیکیشن یکپارچه شرکت</h2></div>
+        </div>
+        <p class="phase-intro">اولین چیزی که می‌خوام بسازیم، یک اپلیکیشن مشترک برای تمام بخش‌های شرکته. یعنی کارمندها به‌جای اینکه برای هر کاری سراغ چند نرم‌افزار و پیام‌رسان مختلف برن، از یک برنامه استفاده کنن.</p>
+        <h3>امکانات اصلی</h3>
+        <ul class="simple-list">
+          <li>اپلیکیشن مشترک بین تمام بخش‌ها (Universal Company App)</li>
+          <li>پنل مخصوص هر بخش و پنل مدیریت شرکت</li>
+          <li>حساب کاربری جداگانه برای هر کارمند</li>
+          <li>مدیریت نقش‌ها و سطح دسترسی</li>
+          <li>سیستم پیام‌رسان داخلی</li>
+          <li>اعلان‌ها و اطلاع‌رسانی‌ها</li>
+          <li>ثبت و پیگیری وظایف</li>
+          <li>ارجاع کار بین بخش‌ها</li>
+          <li>ثبت درخواست‌ها و تأییدیه‌ها</li>
+          <li>تقویم و اطلاعیه‌های داخلی</li>
+          <li>گزارش فعالیت کارمندان</li>
+          <li>ثبت تحویل کار بین شیفت‌ها</li>
+          <li>جست‌وجوی سراسری اطلاعات</li>
+          <li>مدیریت فایل‌ها و اسناد شرکت</li>
+          <li>Document Explorer برای پیدا کردن سریع اسناد</li>
+          <li>آرشیو و دسته‌بندی مدارک و تاریخچه تغییرات فایل‌ها</li>
+          <li>فرم‌ها و چک‌لیست‌های دیجیتال</li>
+          <li>امکان استفاده از گوشی و کامپیوتر</li>
+          <li>امکان تولید و اسکن QR Code</li>
+        </ul>
+        <p>در این مرحله لازم نیست هوش مصنوعی پیچیده‌ای داشته باشیم. اول باید خود سیستم درست و قابل اعتماد کار کنه.</p>
+        <div class="checkpoint"><strong>چه زمانی بریم مرحله بعد؟</strong><p>وقتی کارکنان بتونن از برنامه استفاده کنن، بین بخش‌ها پیام و کار جابه‌جا بشه، اسناد به‌راحتی پیدا بشن و اطلاعات هر کاربر فقط در محدوده دسترسی خودش باشه.</p><p class="success">معیار موفقیت: کارکنان واقعاً از پلتفرم استفاده کنن و برای ثبت یک اطلاعات، مجبور نباشن چند جای مختلف رو به‌روزرسانی کنن.</p></div>
+      </section>
+
+      <section class="phase" id="phase-2">
+        <div class="phase-head">
+          <div class="phase-number">۲</div>
+          <div class="phase-title-wrap"><span class="phase-kicker">ثبت و رهگیری</span><h2 class="phase-title">دیجیتالی کردن کارهای روزمره شرکت</h2></div>
+        </div>
+        <p class="phase-intro">بعد از آماده شدن اپلیکیشن، می‌ریم سراغ مهم‌ترین بخش عملیاتی شرکت؛ یعنی ثبت و پیگیری قطعات و کارهایی که روی اون‌ها انجام می‌شه. می‌خوام از لحظه‌ای که یک ECU یا قطعه وارد شرکت می‌شه تا زمانی که تحویل مشتری داده می‌شه، تمام مراحلش مشخص باشه.</p>
+        <h3>پذیرش و دریافت قطعات</h3>
+        <ul class="simple-list">
+          <li>ثبت دیجیتالی مشتری</li><li>ثبت ECU و قطعات</li><li>ثبت عکس و مشخصات قطعه</li><li>اسکن برچسب و شماره قطعه</li><li>ساخت QR Code اختصاصی برای هر قطعه</li><li>جلوگیری از ثبت تکراری مشتری و قطعه</li><li>ثبت رسید دریافت و تحویل</li><li>ثبت امضای مشتری</li><li>ثبت ورود و خروج قطعات</li>
+        </ul>
+        <h3>رهگیری قطعات</h3>
+        <ul class="simple-list">
+          <li>مشخص بودن محل فعلی هر قطعه</li><li>مشخص بودن بخشی که قطعه در اون قرار داره</li><li>مشخص بودن کارمند مسئول</li><li>ثبت تمام جابه‌جایی‌ها</li><li>ثبت تاریخچه کامل قطعه</li><li>مشخص بودن وضعیت هر سفارش و قطعه</li><li>اطلاع‌رسانی هنگام تغییر وضعیت</li>
+        </ul>
+        <p>مثلاً هر کسی QR یک ECU رو اسکن کنه، بتونه اطلاعات مشتری، مدل ECU، وضعیت فعلی، محل نگهداری، مسئول کار و تاریخچه اون رو ببینه.</p>
+        <h3>بخش تعمیرات و برنامه‌ریزی ECU</h3>
+        <ul class="simple-list">
+          <li>ثبت درخواست تعمیر یا برنامه‌ریزی</li><li>ارجاع کار به تکنسین</li><li>ثبت کارهای انجام‌شده</li><li>ثبت وضعیت هر کار</li><li>ثبت نتایج تست</li><li>ثبت سوابق تعمیر و برنامه‌ریزی</li><li>ثبت زمان انجام کار</li><li>مشخص بودن کارهای در انتظار و تکمیل‌شده</li><li>نمایش حجم کار هر تکنسین</li>
+        </ul>
+        <h3>انبار</h3>
+        <ul class="simple-list">
+          <li>ثبت موجودی قطعات</li><li>مشخص بودن محل نگهداری هر قطعه</li><li>ثبت ورود و خروج موجودی</li><li>تاریخچه جابه‌جایی کالا</li><li>هشدار کمبود موجودی</li><li>پیدا کردن مغایرت موجودی</li><li>رزرو قطعه برای سفارش‌ها</li><li>مدیریت تجهیزات و ابزارها</li>
+        </ul>
+        <h3>کنترل کیفیت</h3>
+        <ul class="simple-list">
+          <li>چک‌لیست دیجیتال کنترل کیفیت</li><li>ثبت نتیجه بازرسی</li><li>مشخص کردن کارهایی که تست نهایی ندارن</li><li>جلوگیری از تحویل کار ناقص</li><li>ثبت تأیید نهایی قبل از تحویل</li><li>پیگیری قطعات برگشتی و گارانتی</li>
+        </ul>
+        <div class="checkpoint"><strong>چه زمانی بریم مرحله بعد؟</strong><p>وقتی بتونیم برای هر قطعه مشخص کنیم کجاست، دست چه کسیه، چه کارهایی روش انجام شده و چه مراحلی باقی مونده.</p><p class="success">هدف این مرحله اینه که هیچ قطعه‌ای بدون وضعیت مشخص یا بدون مسئول باقی نمونه.</p></div>
+      </section>
+
+      <section class="phase" id="phase-3">
+        <div class="phase-head">
+          <div class="phase-number">۳</div>
+          <div class="phase-title-wrap"><span class="phase-kicker">دانش و تجربه شرکت</span><h2 class="phase-title">هوشمند کردن بخش‌های فنی و تعمیرات</h2></div>
+        </div>
+        <p class="phase-intro">وقتی اطلاعات فنی شرکت شروع به جمع شدن کرد، می‌تونیم از اون‌ها برای ساخت یک دستیار هوشمند استفاده کنیم. ایده اینه که اطلاعاتی که الان داخل فایل‌ها، فیلم‌ها، عکس‌ها، تجربه کارکنان و مستندات مختلف پخش شده، قابل جست‌وجو و استفاده بشن.</p>
+        <h3>دسترسی به اطلاعات فنی</h3>
+        <ul class="simple-list">
+          <li>Document Explorer مخصوص بخش فنی</li><li>آرشیو اطلاعات ECUها</li><li>بانک اطلاعات ابزارهای برنامه‌ریزی</li><li>کتابخانه روش‌های کاری و مستندات</li><li>جست‌وجو در سوابق تعمیرات قبلی</li><li>جست‌وجو در خطاها و هشدارهای فنی</li><li>جست‌وجوی اطلاعات با زبان عادی</li><li>دستیار هوشمند فنی با ارجاع به منبع اطلاعات</li>
+        </ul>
+        <h3>کار با عکس و نقشه برد</h3>
+        <ul class="simple-list">
+          <li>اسکن برچسب ECU و استخراج شماره قطعه</li><li>تشخیص اطلاعات قطعه از روی عکس</li><li>اسکن نقشه‌های برد (Board Map Scanner)</li><li>تبدیل اطلاعات نقشه‌های برد به داده قابل جست‌وجو</li><li>ساخت بانک اطلاعات قطعات الکترونیکی</li><li>جست‌وجو در نقشه‌ها و تصاویر فنی</li>
+        </ul>
+        <h3>مدیریت فیلم‌های تست</h3>
+        <ul class="simple-list">
+          <li>راه‌اندازی سرور محلی برای نگهداری فیلم‌ها</li><li>دسته‌بندی و آرشیو فیلم‌ها</li><li>استخراج اطلاعات از فیلم‌ها</li><li>تبدیل گفتار فیلم‌ها به متن</li><li>خلاصه‌سازی فیلم با هوش مصنوعی</li><li>جست‌وجو در فیلم‌ها بر اساس موضوع</li><li>پیدا کردن زمان دقیق یک اتفاق داخل فیلم</li><li>اتصال فیلم‌ها به پرونده قطعه و گزارش تست</li>
+        </ul>
+        <p>مثلاً تکنسین بتونه بپرسه: «قبلاً روی این مدل ECU تستی انجام دادیم؟» سیستم سوابق قبلی، گزارش‌ها و فیلم‌های مرتبط رو براش پیدا کنه.</p>
+        <h3>دستیار هوشمند تکنسین‌ها</h3>
+        <ul class="simple-list">
+          <li>دستیار اطلاعات فنی و تعمیرات</li><li>راهنمای مراحل کار</li><li>ساخت چک‌لیست برنامه‌ریزی</li><li>پیدا کردن خطاهای مشابه</li><li>جست‌وجو در تجربه تعمیرات قبلی</li><li>ثبت یادداشت صوتی تکنسین</li><li>تبدیل یادداشت صوتی به گزارش</li><li>ساخت خودکار گزارش تعمیر یا تست</li><li>ثبت تاریخچه جلسات برنامه‌ریزی</li><li>ثبت استفاده از ابزارهای فنی</li><li>کمک به پیدا کردن اطلاعات موردنیاز تکنسین</li>
+        </ul>
+        <h3>اتوماسیون برنامه‌ریزی ECU</h3>
+        <ul class="simple-list">
+          <li>دستیار انجام کارهای برنامه‌ریزی</li><li>راهنمایی تکنسین در مراحل مجاز</li><li>خودکارسازی کارهای تکراری و تأییدشده</li><li>ثبت فعالیت‌های انجام‌شده</li><li>ثبت خطاها و نتایج</li>
+        </ul>
+        <p>البته اجرای عملیات حساس فنی باید با ابزارهای مجاز و تأیید تکنسین انجام بشه؛ قرار نیست هوش مصنوعی بدون نظارت خودش روی ECU عملیات مهم انجام بده.</p>
+        <h3>تحلیل تعمیرات و کیفیت</h3>
+        <ul class="simple-list">
+          <li>پیدا کردن تعمیرات تکراری</li><li>بررسی علت برگشت قطعات</li><li>تحلیل کیفیت تعمیرات</li><li>بررسی زمان انجام تعمیرات</li><li>تشخیص مشکلات پرتکرار</li><li>ثبت تجربه و راه‌حل‌های تأییدشده</li><li>ساخت بانک دانش فنی شرکت</li>
+        </ul>
+        <div class="checkpoint"><strong>چه زمانی بریم مرحله بعد؟</strong><p>وقتی تکنسین‌ها بتونن اطلاعات قبلی رو سریع پیدا کنن، فیلم‌ها قابل جست‌وجو باشن و گزارش‌نویسی و ثبت اطلاعات وقت کمتری ازشون بگیره.</p></div>
+      </section>
+
+      <section class="phase" id="phase-4">
+        <div class="phase-head">
+          <div class="phase-number">۴</div>
+          <div class="phase-title-wrap"><span class="phase-kicker">ارتباط با مشتری</span><h2 class="phase-title">هوشمندسازی فروش و ارتباط با مشتری</h2></div>
+        </div>
+        <p class="phase-intro">در این مرحله می‌خوایم ارتباط شرکت با مشتری‌ها رو از حالت پراکنده خارج کنیم. الان ممکنه اطلاعات مشتری داخل گوشی فروشنده، پیام‌رسان، تماس تلفنی یا فایل اکسل باشه. هدف اینه که اطلاعات کاری مشتری در سیستم شرکت ثبت بشه و وابسته به یک شخص نباشه.</p>
+        <h3>مدیریت مشتریان و فروش</h3>
+        <ul class="simple-list">
+          <li>سیستم CRM و بانک اطلاعات مشتریان</li><li>تاریخچه خرید و خدمات مشتری</li><li>ثبت درخواست‌ها و سرنخ‌های فروش</li><li>دسته‌بندی درخواست مشتری</li><li>اولویت‌بندی مشتریان</li><li>پیگیری خودکار مشتریان</li><li>تشخیص مشتریان تکراری</li><li>پیدا کردن فرصت‌های فروش ازدست‌رفته</li><li>تحلیل علاقه و نیاز مشتری</li><li>پیشنهاد محصول به فروشنده</li><li>بررسی سازگاری محصولات با اطلاعات تأییدشده</li><li>آماده‌سازی پیش‌فاکتور</li><li>خلاصه‌سازی مکالمات فروش</li><li>ثبت خودکار اطلاعات مکالمه در CRM</li><li>گزارش عملکرد فروش</li>
+        </ul>
+        <h3>راه‌اندازی سیستم تلفنی شرکت</h3>
+        <p>چون فروشنده‌ها الان بیشتر از گوشی و سیم‌کارت شخصی خودشون استفاده می‌کنن، باید ارتباطات کاری رو به یک سیستم مرکزی منتقل کنیم.</p>
+        <ul class="simple-list">
+          <li>راه‌اندازی مرکز تلفن شرکت (PBX)</li><li>اختصاص شماره و داخلی کاری</li><li>اپلیکیشن تماس روی گوشی کارمندان</li><li>مدیریت تماس‌های ورودی و خروجی</li><li>انتقال و هدایت تماس‌ها</li><li>پشتیبانی از چند تماس هم‌زمان</li><li>ثبت تاریخچه تماس‌ها</li><li>اتصال سیستم تلفنی به نرم‌افزار شرکت</li>
+        </ul>
+        <p>هدف اینه که کارمندان گوشی فعلی خودشون رو نگه دارن، اما تماس‌های کاری از سیستم شرکت انجام بشه.</p>
+        <h3>دستیار هوشمند تماس</h3>
+        <ul class="simple-list">
+          <li>دریافت زنده صدای تماس</li><li>تبدیل مکالمه به متن</li><li>تشخیص موضوع و نیاز مشتری</li><li>استخراج اطلاعات مشتری</li><li>تشخیص اطلاعاتی که هنوز از مشتری نگرفتیم</li><li>پیشنهاد سؤال بعدی به فروشنده</li><li>جست‌وجوی محصول و موجودی حین تماس</li><li>پیشنهاد پاسخ مناسب</li><li>خلاصه‌سازی خودکار تماس</li><li>ثبت اطلاعات تماس در CRM</li><li>ساخت وظیفه پیگیری بعد از تماس</li><li>تحلیل کیفیت مکالمات و رضایت مشتری</li>
+        </ul>
+        <p>در این سیستم هوش مصنوعی می‌تونه در حین صحبت فروشنده و مشتری در پس‌زمینه کار کنه و اطلاعات و پیشنهادها رو فقط به فروشنده نمایش بده.</p>
+        <h3>سایت و ارتباط آنلاین</h3>
+        <ul class="simple-list">
+          <li>چت‌بات پشتیبانی سایت</li><li>پاسخ‌گویی هوشمند به سؤالات پرتکرار</li><li>فرم هوشمند ثبت درخواست</li><li>جلوگیری از ورودی‌های مخرب (Input Guard)</li><li>ثبت مشتریان و درخواست‌های سایت</li><li>پنل کاربری مشتری</li><li>نمایش وضعیت سفارش</li><li>درخواست پیش‌فاکتور</li><li>جست‌وجوی محصول و خدمات</li><li>ساخت تیکت پشتیبانی</li><li>دریافت بازخورد مشتری</li><li>تحلیل آمار سایت</li>
+        </ul>
+        <div class="checkpoint"><strong>چه زمانی بریم مرحله بعد؟</strong><p>وقتی اطلاعات مشتری‌ها در یک جای مشترک ثبت بشه، تماس‌های کاری قابل مدیریت باشن و فروشنده‌ها بتونن سریع‌تر و دقیق‌تر به مشتری پاسخ بدن.</p></div>
+      </section>
+
+      <section class="phase" id="phase-5">
+        <div class="phase-head">
+          <div class="phase-number">۵</div>
+          <div class="phase-title-wrap"><span class="phase-kicker">خودکارسازی کارها</span><h2 class="phase-title">اتوماسیون و هوش مصنوعی در کل شرکت</h2></div>
+        </div>
+        <p class="phase-intro">تا اینجا اطلاعات شرکت در یک سیستم جمع شده و بخش‌های مختلف ازش استفاده می‌کنن. حالا می‌تونیم هوش مصنوعی رو به شکل گسترده‌تری وارد کارها کنیم. هدف این مرحله اینه که کارمند برای انجام هر کار ساده‌ای مجبور نباشه چند فرم پر کنه یا چند نرم‌افزار رو باز کنه.</p>
+        <h3>زیرساخت هوش مصنوعی</h3>
+        <ul class="simple-list">
+          <li>یک دستیار هوشمند مرکزی برای شرکت</li><li>دستیار جداگانه برای هر بخش</li><li>اتصال مدل‌های مختلف هوش مصنوعی به سیستم</li><li>انتخاب مدل سریع یا قوی بر اساس نوع کار</li><li>جست‌وجوی هوشمند در اسناد و اطلاعات شرکت</li><li>تحلیل عکس، صدا و فیلم</li><li>استخراج اطلاعات از متن و فایل‌ها</li><li>اعتبارسنجی اطلاعات واردشده</li><li>سیستم پیشنهاد و تصمیم‌یار</li><li>مدیریت دسترسی هوش مصنوعی</li><li>ثبت عملکرد و بررسی کیفیت پاسخ‌ها</li><li>کنترل هزینه استفاده از هوش مصنوعی</li><li>امکان تأیید انسانی قبل از اجرای کارهای مهم</li>
+        </ul>
+        <h3>دستیار صوتی شرکت</h3>
+        <p>می‌خوام کارمندها بتونن بعضی کارها رو فقط با صحبت کردن انجام بدن.</p>
+        <ul class="simple-list">
+          <li>ثبت ورود یک ECU با صدا</li><li>ثبت یادداشت تعمیرات</li><li>ثبت جابه‌جایی قطعه</li><li>ایجاد وظیفه برای یک کارمند</li><li>جست‌وجوی اطلاعات</li><li>گرفتن گزارش از وضعیت شرکت</li><li>ثبت درخواست داخلی</li><li>گرفتن گزارش شیفت</li>
+        </ul>
+        <h3>خودکارسازی کارهای تکراری</h3>
+        <ul class="simple-list">
+          <li>ساخت خودکار وظایف</li><li>ارسال اعلان به بخش مربوطه</li><li>پیگیری خودکار کارهای انجام‌نشده</li><li>به‌روزرسانی وضعیت کارها</li><li>آماده‌سازی گزارش‌ها</li><li>دسته‌بندی خودکار فایل‌ها</li><li>استخراج اطلاعات از اسناد و فاکتورها</li><li>تشخیص اسناد تکراری</li><li>ثبت و پیگیری درخواست‌های خرید</li><li>آماده‌سازی تحویل شیفت</li><li>هشدار برای کارهای ناقص</li><li>اطلاع‌رسانی خطاهای ارتباط بین سیستم‌ها</li>
+        </ul>
+        <h3>داشبورد و گزارش مدیریت</h3>
+        <ul class="simple-list">
+          <li>نمایش وضعیت کلی شرکت</li><li>گزارش عملکرد بخش‌ها</li><li>گزارش حجم کار کارمندان</li><li>گزارش سفارش‌های تکمیل‌شده</li><li>گزارش فعالیت مشتریان</li><li>تحلیل فروش</li><li>تحلیل موجودی</li><li>تحلیل عملکرد تعمیرات</li><li>پیدا کردن تأخیرها و گلوگاه‌ها</li><li>تشخیص اتفاقات غیرعادی</li><li>گزارش روزانه، هفتگی و ماهانه</li><li>تحلیل روند فعالیت شرکت</li>
+        </ul>
+        <h3>دستیار هوشمند مدیریت</h3>
+        <p>مدیر بتونه به زبان عادی از سیستم سؤال بپرسه. مثلاً:</p>
+        <ul>
+          <li>چند ECU الان داخل شرکته؟</li><li>چند قطعه منتظر تست هستن؟</li><li>کدوم بخش بیشترین کار عقب‌افتاده رو داره؟</li><li>کدوم خدمات بیشترین درخواست رو دارن؟</li><li>چه کارهایی باعث تأخیر شدن؟</li><li>وضعیت کارهای هر بخش چطوره؟</li>
+        </ul>
+        <p>پاسخ‌ها باید از اطلاعات واقعی سیستم گرفته بشن، نه حدس هوش مصنوعی.</p>
+        <div class="checkpoint"><strong>چه زمانی بریم مرحله بعد؟</strong><p>وقتی گزارش‌ها قابل اعتماد باشن، کارهای تکراری کمتر شده باشن و هوش مصنوعی بتونه بدون ایجاد اختلال، به کارکنان و مدیریت کمک کنه.</p></div>
+      </section>
+
+      <section class="phase" id="phase-6">
+        <div class="phase-head">
+          <div class="phase-number">۶</div>
+          <div class="phase-title-wrap"><span class="phase-kicker">توسعه امکانات</span><h2 class="phase-title">امکانات پیشرفته و بهینه‌سازی شرکت</h2></div>
+        </div>
+        <p class="phase-intro">در این مرحله سراغ قابلیت‌هایی می‌ریم که به اطلاعات تاریخی و منظم نیاز دارن. یعنی وقتی سیستم به اندازه کافی داده جمع کرد، می‌تونیم تحلیل‌های پیشرفته‌تری انجام بدیم.</p>
+        <h3>منابع انسانی</h3>
+        <ul class="simple-list">
+          <li>مدیریت اطلاعات کارمندان</li><li>ثبت حضور و غیاب در صورت امکان اتصال</li><li>درخواست مرخصی</li><li>پیگیری وظایف</li><li>بررسی حجم کار کارمندان</li><li>ثبت مهارت‌های هر فرد</li><li>مدیریت آموزش کارکنان</li><li>پیشنهاد آموزش موردنیاز</li><li>تحلیل عملکرد و توزیع کار</li><li>برنامه‌ریزی شیفت‌ها</li><li>ثبت بازخورد کارکنان</li><li>فرم‌های ارزیابی</li><li>راهنمای ورود کارمند جدید</li>
+        </ul>
+        <h3>انبار و خرید هوشمند</h3>
+        <ul class="simple-list">
+          <li>پیش‌بینی نیاز آینده به قطعات</li><li>تشخیص کالاهای کم‌مصرف</li><li>پیشنهاد زمان خرید</li><li>پیشنهاد مقدار خرید</li><li>بانک اطلاعات تأمین‌کنندگان</li><li>بررسی عملکرد تأمین‌کنندگان</li><li>تحلیل سوابق خرید و تغییر قیمت‌ها</li><li>تشخیص تأخیر تأمین‌کنندگان</li><li>برنامه‌ریزی خرید بر اساس نیاز واقعی</li>
+        </ul>
+        <h3>گارانتی و برگشت قطعات</h3>
+        <ul class="simple-list">
+          <li>تحلیل دلایل برگشت قطعات</li><li>تشخیص مشکلات تکراری</li><li>بررسی شکایت‌های پرتکرار</li><li>تحلیل کیفیت خدمات</li><li>کمک به پیدا کردن علت اصلی مشکلات</li><li>گزارش وضعیت گارانتی</li>
+        </ul>
+        <h3>تجهیزات و نگهداری</h3>
+        <ul class="simple-list">
+          <li>ثبت تجهیزات شرکت</li><li>ثبت میزان استفاده از تجهیزات</li><li>برنامه‌ریزی سرویس و نگهداری</li><li>یادآوری زمان کالیبراسیون</li><li>ثبت خرابی تجهیزات</li><li>بررسی زمان ازکارافتادگی دستگاه‌ها</li><li>تحلیل عملکرد تأمین‌کنندگان</li>
+        </ul>
+        <h3>پیک و تحویل</h3>
+        <ul class="simple-list">
+          <li>مدیریت ارسال و دریافت</li><li>زمان‌بندی تحویل و دریافت</li><li>تعیین پیک یا مسئول ارسال</li><li>پیگیری وضعیت ارسال</li><li>ثبت رسید تحویل</li><li>اطلاع‌رسانی به مشتری</li><li>بهینه‌سازی مسیر ارسال</li><li>گروه‌بندی ارسال‌ها بر اساس موقعیت</li><li>تشخیص تأخیر در تحویل</li><li>گزارش عملکرد ارسال</li>
+        </ul>
+        <h3>نظافت و امکانات شرکت</h3>
+        <ul class="simple-list">
+          <li>چک‌لیست نظافت</li><li>تقسیم وظایف نظافت</li><li>برنامه زمانی نظافت</li><li>تأیید انجام کار</li><li>پیگیری نگهداری محیط و تجهیزات</li><li>ثبت درخواست تعمیرات</li><li>فرم بازرسی امکانات شرکت</li>
+        </ul>
+        <h3>تولید محتوا و بازاریابی</h3>
+        <ul class="simple-list">
+          <li>دستیار تولید محتوا</li><li>تولید متن برای شبکه‌های اجتماعی</li><li>آماده‌سازی مقاله‌های آموزشی</li><li>نوشتن سناریوی ویدئو</li><li>نوشتن توضیحات محصولات و خدمات</li><li>تولید سؤالات متداول</li><li>برنامه‌ریزی انتشار محتوا</li><li>تحلیل عملکرد تبلیغات و محتوا</li><li>پیشنهاد ایده‌های جدید</li><li>زیرنویس و تبدیل ویدئو به متن</li><li>بازبینی محتوای فنی قبل از انتشار</li><li>آرشیو عکس‌ها و فایل‌های بازاریابی</li>
+        </ul>
+        <h3>تحلیل و پیش‌بینی پیشرفته</h3>
+        <ul class="simple-list">
+          <li>پیش‌بینی حجم کار آینده</li><li>پیش‌بینی زمان تأخیر سفارش‌ها</li><li>پیش‌بینی نیاز انبار</li><li>پیش‌بینی تأخیر تأمین‌کنندگان</li><li>تحلیل تقاضای خدمات</li><li>برنامه‌ریزی ظرفیت کاری بخش‌ها</li><li>بررسی عملکرد کل شرکت</li>
+        </ul>
+        <div class="checkpoint"><strong>چه زمانی این مرحله موفق محسوب می‌شه؟</strong><p>وقتی اطلاعات تاریخی کافی داشته باشیم و تحلیل‌های هوشمند واقعاً قابل اعتماد باشن و بتونن به تصمیم‌های بهتر و کاهش هزینه‌ها کمک کنن.</p></div>
+      </section>
+
+      <section class="phase" id="phase-7">
+        <div class="phase-head">
+          <div class="phase-number">۷</div>
+          <div class="phase-title-wrap"><span class="phase-kicker">ادامه مسیر</span><h2 class="phase-title">توسعه و بهبود دائمی</h2></div>
+        </div>
+        <p class="phase-intro">قرار نیست بعد از اجرای مراحل بالا کار تموم بشه. سیستم باید مرتب بررسی و بهتر بشه.</p>
+        <h3>کارهایی که باید ادامه پیدا کنن</h3>
+        <ul class="simple-list">
+          <li>بررسی مشکلات هر بخش</li><li>گرفتن نظر کارکنان</li><li>بهبود ظاهر و استفاده از اپلیکیشن</li><li>بررسی امنیت سیستم</li><li>تست بکاپ و بازیابی اطلاعات</li><li>بررسی سرعت و عملکرد سرور</li><li>به‌روزرسانی مدل‌های هوش مصنوعی</li><li>بررسی دقت پاسخ‌های هوش مصنوعی</li><li>کاهش هزینه‌های زیرساخت و AI</li><li>اضافه کردن امکانات جدید بر اساس نیاز واقعی شرکت</li><li>اتصال بخش‌ها و سیستم‌های جدید در صورت نیاز</li>
+        </ul>
+        <div class="checkpoint"><strong>هدف این مرحله</strong><p>سیستم همراه با رشد شرکت بهتر بشه و هر قابلیتی که اضافه می‌کنیم، یک مشکل واقعی رو حل کنه.</p></div>
+      </section>
+
+      <section class="boundary" id="notes">
+        <h2>چند نکته مهم درباره کل پروژه</h2>
+        <h3>۱. نرم‌افزار حسابداری فعلی خارج از پروژه است</h3>
+        <p>به هیچ‌وجه قرار نیست به دیتابیس، API، تنظیمات یا اطلاعات داخلی نرم‌افزار حسابداری دست بزنیم. تمام سیستم جدید به‌صورت مستقل کار می‌کنه.</p>
+        <h3>۲. همه‌چیز از روز اول به هوش مصنوعی نیاز نداره</h3>
+        <p>مثلاً ثبت قطعات، QR Code، موجودی انبار و مدیریت وظایف باید با نرم‌افزار معمولی و قابل اعتماد انجام بشن. هوش مصنوعی بیشتر برای جست‌وجو، تحلیل، استخراج اطلاعات، پیشنهاد و خودکارسازی کارهای پیچیده استفاده می‌شه.</p>
+        <h3>۳. تصمیم‌های مهم با انسان باقی می‌مونن</h3>
+        <p>هوش مصنوعی می‌تونه پیشنهاد بده، اطلاعات جمع کنه و کارهای مشخص رو انجام بده؛ اما تصمیم‌های مهم مالی، فنی و مدیریتی باید تحت کنترل افراد مسئول باشن.</p>
+        <h3>۴. هر مرحله باید نتیجه داشته باشه</h3>
+        <p>بعد از اجرای هر مرحله باید بررسی کنیم:</p>
+        <ul>
+          <li>آیا زمان انجام کارها کمتر شده؟</li>
+          <li>آیا اشتباهات کاهش پیدا کردن؟</li>
+          <li>آیا اطلاعات دقیق‌تر ثبت می‌شن؟</li>
+          <li>آیا کارکنان واقعاً از سیستم استفاده می‌کنن؟</li>
+          <li>آیا ارتباط بین بخش‌ها بهتر شده؟</li>
+          <li>آیا هزینه اجرای سیستم ارزش نتیجه‌ای که گرفته‌ایم رو داشته؟</li>
+        </ul>
+        <p>اگه جواب‌ها مثبت بود، وارد مرحله بعد می‌شیم. اگه مشکلی وجود داشت، اول همون رو برطرف می‌کنیم.</p>
+      </section>
+
+      <section class="closing" id="vision">
+        <h2>در نهایت می‌خوایم به کجا برسیم؟</h2>
+        <p>تصور من اینه که در آینده:</p>
+        <ul>
+          <li>پذیرش دقیقاً بدونه چه قطعاتی وارد شرکت شدن.</li>
+          <li>انبار بدونه هر قطعه کجاست.</li>
+          <li>تکنسین بدونه چه کاری بهش ارجاع شده و چه مراحلی باقی مونده.</li>
+          <li>بخش تعمیرات و برنامه‌ریزی تمام سوابق کارها رو داشته باشن.</li>
+          <li>فروش به اطلاعات مشتری و محصولات دسترسی داشته باشه.</li>
+          <li>تماس‌های کاری قابل مدیریت و تحلیل باشن.</li>
+          <li>مشتری بتونه وضعیت سفارش خودش رو ببینه.</li>
+          <li>مدیر بتونه وضعیت واقعی تمام بخش‌ها رو بررسی کنه.</li>
+          <li>اطلاعات فنی و تجربه کارکنان از بین نره و قابل جست‌وجو باشه.</li>
+          <li>کارهای تکراری تا جای ممکن خودکار انجام بشن.</li>
+          <li>هوش مصنوعی به کارکنان کمک کنه سریع‌تر و دقیق‌تر تصمیم بگیرن.</li>
+        </ul>
+        <p class="final-line">در واقع هدف ما فقط ساخت یک اپلیکیشن یا اضافه کردن چند ابزار هوش مصنوعی نیست؛ می‌خوایم تمام شرکت به یک سیستم مشترک وصل بشه تا اطلاعات درست بین بخش‌ها جریان داشته باشه، کارها راحت‌تر انجام بشن و تصمیم‌گیری‌ها بر اساس اطلاعات واقعی باشن.</p>
+      </section>
+
+      <section class="start-note">
+        <h2>پیشنهاد من برای شروع</h2>
+        <p>فعلاً از مدیریت بخوایم با بررسی اولیه و ساخت نسخه آزمایشی موافقت کنه. بعد از اون، اول اپلیکیشن مشترک و سیستم رهگیری قطعات رو راه‌اندازی کنیم. وقتی نتیجه این دو بخش مشخص شد، می‌تونیم با اطمینان بیشتری سراغ دستیارهای هوشمند، سیستم تماس زنده و بقیه امکانات بریم.</p>
+      </section>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner"><span class="footer-mark">●</span><span>نقشه راه پیشنهادی برای توسعه و هوشمندسازی فرایندهای شرکت</span></div>
+  </footer>
+</body>
+</html>

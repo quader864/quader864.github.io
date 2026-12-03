@@ -1,11 +1,11 @@
 // ==============================================================================
 // Quader Portfolio - Scalable High-Performance Offline Service Worker
-// Version: v5.2.0
+// Version: v5.2.1
 // Architecture: Multi-Tier Cache-First / Stale-While-Revalidate with SPA Fallback
 // & 6-Hour Periodic Background Sync API for Autonomous Device-Side Checks
 // ==============================================================================
 
-const SW_VERSION = 'v5.2.0';
+const SW_VERSION = 'v5.2.1';
 const CACHE_SHELL = `quader-shell-${SW_VERSION}`;
 const CACHE_ASSETS = `quader-assets-${SW_VERSION}`;
 const CACHE_IMAGES = `quader-images-${SW_VERSION}`;
@@ -603,6 +603,88 @@ self.addEventListener('message', (event) => {
 // ------------------------------------------------------------------------------
 // 5. Web Push Notification Event (New Posts & Admin Announcements)
 // ------------------------------------------------------------------------------
+function getFrontendOrigin() {
+  try {
+    const originUrl = new URL(self.location.origin);
+    if (originUrl.hostname.toLowerCase() === 'api.quader864.ir') {
+      return 'https://quader864.ir';
+    }
+    return self.location.origin;
+  } catch (e) {
+    return 'https://quader864.ir';
+  }
+}
+
+function normalizeNotificationUrl(rawDestination, extraData) {
+  const frontendOrigin = getFrontendOrigin();
+  const fallbackSlug =
+    extraData && typeof (extraData.postSlug || extraData.slug) === 'string'
+      ? (extraData.postSlug || extraData.slug).trim().replace(/^\/+/, '')
+      : '';
+  const fallbackPath = fallbackSlug ? `/#/blog/${fallbackSlug}` : '/#/';
+
+  const trimmed = typeof rawDestination === 'string' ? rawDestination.trim() : '';
+  if (!trimmed) {
+    return new URL(fallbackPath, frontendOrigin);
+  }
+
+  try {
+    let resolved = new URL(trimmed, frontendOrigin);
+    const hostname = resolved.hostname.toLowerCase();
+
+    // Never redirect notification clicks to the backend API host (api.quader864.ir).
+    // Rewrite api.quader864.ir URLs to the frontend origin and map /api/blog/:slug -> /blog/:slug.
+    if (hostname === 'api.quader864.ir') {
+      let rewrittenPath = resolved.pathname || '/';
+      if (/^\/api\/blog\//i.test(rewrittenPath)) {
+        rewrittenPath = rewrittenPath.replace(/^\/api/i, '');
+      }
+      if ((rewrittenPath === '/' || /^\/api(?:\/|$)/i.test(rewrittenPath)) && fallbackSlug && !resolved.hash) {
+        return new URL(`/#/blog/${fallbackSlug}`, frontendOrigin);
+      }
+      resolved = new URL(`${rewrittenPath}${resolved.search}${resolved.hash}`, frontendOrigin);
+    }
+
+    const resolvedHost = resolved.hostname.toLowerCase();
+    const frontendHost = new URL(frontendOrigin).hostname.toLowerCase();
+    const isMainFrontendHost =
+      resolved.origin === frontendOrigin ||
+      resolvedHost === frontendHost ||
+      resolvedHost === 'quader864.ir' ||
+      resolvedHost === 'www.quader864.ir';
+
+    const isTrustedQuaderDomain =
+      resolved.protocol === 'https:' &&
+      resolvedHost !== 'api.quader864.ir' &&
+      (resolvedHost === 'quader864.ir' || resolvedHost.endsWith('.quader864.ir'));
+
+    if (!isMainFrontendHost && !isTrustedQuaderDomain) {
+      console.warn('[SW Notification] Untrusted external destination blocked:', trimmed);
+      return new URL(fallbackPath, frontendOrigin);
+    }
+
+    const hasStaticAssetExt = /\.(?:html|css|js|mjs|json|xml|txt|png|jpe?g|webp|avif|svg|ico|woff2?|pdf)$/i.test(
+      resolved.pathname
+    );
+
+    // If pointing to a client-side route on this HashRouter SPA without a hash, route via /#/
+    if (
+      isMainFrontendHost &&
+      resolved.pathname &&
+      resolved.pathname !== '/' &&
+      resolved.pathname !== '/index.html' &&
+      !resolved.hash &&
+      !hasStaticAssetExt
+    ) {
+      return new URL(`/#${resolved.pathname}${resolved.search}`, resolved.origin);
+    }
+
+    return resolved;
+  } catch (err) {
+    return new URL(fallbackPath, frontendOrigin);
+  }
+}
+
 self.addEventListener('push', (event) => {
   console.log('[SW Push] Push event received from Web Push server');
 
@@ -643,9 +725,9 @@ self.addEventListener('push', (event) => {
           nested.tag ||
           (postSlug ? `quader-post-${postSlug}` : tag);
 
-        const rawUrl = parsed.url || nested.url;
+        const rawUrl = parsed.url || nested.url || parsed.postUrl || nested.postUrl || parsed.link || nested.link;
         if (typeof rawUrl === 'string' && rawUrl.trim()) {
-          targetUrl = rawUrl.trim();
+          targetUrl = normalizeNotificationUrl(rawUrl.trim(), { postSlug }).href;
         } else if (postSlug) {
           targetUrl = `/#/blog/${postSlug}`;
         }
@@ -699,42 +781,6 @@ self.addEventListener('push', (event) => {
 // ------------------------------------------------------------------------------
 // 6. Notification Click & Safe Destination Navigation
 // ------------------------------------------------------------------------------
-function normalizeNotificationUrl(rawDestination) {
-  const trimmed = typeof rawDestination === 'string' ? rawDestination.trim() : '';
-  if (!trimmed) {
-    return new URL('/#/', self.location.origin);
-  }
-
-  try {
-    const resolved = new URL(trimmed, self.location.origin);
-    const isSameOrigin = resolved.origin === self.location.origin;
-    const isTrustedQuaderDomain =
-      resolved.protocol === 'https:' &&
-      (resolved.hostname === 'quader864.ir' || resolved.hostname.endsWith('.quader864.ir'));
-
-    if (!isSameOrigin && !isTrustedQuaderDomain) {
-      console.warn('[SW Notification] Untrusted external destination blocked:', trimmed);
-      return new URL('/#/', self.location.origin);
-    }
-
-    // If pointing to a client-side route on this HashRouter SPA without a hash, route via /#/
-    if (
-      isSameOrigin &&
-      resolved.pathname &&
-      resolved.pathname !== '/' &&
-      resolved.pathname !== '/index.html' &&
-      !resolved.hash &&
-      !resolved.pathname.includes('.')
-    ) {
-      return new URL(`/#${resolved.pathname}${resolved.search}`, self.location.origin);
-    }
-
-    return resolved;
-  } catch (err) {
-    return new URL('/#/', self.location.origin);
-  }
-}
-
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
 
@@ -744,8 +790,16 @@ self.addEventListener('notificationclick', (event) => {
 
   if (action === 'open-app') {
     rawDestination = '/#/';
-  } else if (action === 'read-post' || action === 'open-target' || !action) {
-    rawDestination = data.url || '/#/blog';
+  } else if (
+    action === 'read-post' ||
+    action === 'open-target' ||
+    action === 'view' ||
+    action === 'view-post' ||
+    action === 'open-post' ||
+    action === 'open' ||
+    !action
+  ) {
+    rawDestination = data.url || (data.postSlug ? `/#/blog/${data.postSlug}` : '/#/blog');
   } else if (action === 'open-blog') {
     rawDestination = '/#/blog';
   } else if (action === 'update' || data.action === 'update') {
@@ -753,7 +807,7 @@ self.addEventListener('notificationclick', (event) => {
     rawDestination = '/#/';
   }
 
-  const resolvedUrl = normalizeNotificationUrl(rawDestination);
+  const resolvedUrl = normalizeNotificationUrl(rawDestination, data);
   const targetHref = resolvedUrl.href;
   const isSameOrigin = resolvedUrl.origin === self.location.origin;
 
@@ -768,10 +822,11 @@ self.addEventListener('notificationclick', (event) => {
               if ('focus' in client) {
                 await client.focus();
               }
-              if (resolvedUrl.hash && clientUrl.pathname === resolvedUrl.pathname) {
+              const clientPath = clientUrl.pathname === '/index.html' ? '/' : clientUrl.pathname;
+              const targetPath = resolvedUrl.pathname === '/index.html' ? '/' : resolvedUrl.pathname;
+              if (resolvedUrl.hash && clientPath === targetPath) {
                 client.postMessage({ type: 'NAVIGATE_TO', url: targetHref, hash: resolvedUrl.hash });
-              }
-              if ('navigate' in client) {
+              } else if ('navigate' in client) {
                 await client.navigate(targetHref);
               }
               return;
